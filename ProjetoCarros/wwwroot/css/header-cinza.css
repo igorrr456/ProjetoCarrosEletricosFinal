@@ -1,0 +1,14 @@
+/* Header com a cor do hover aplicada fixa.
+   Carregue SOMENTE nas páginas desejadas (via @section Styles),
+   depois do header-transparente.css já carregado no _Layout. */
+
+html body header .navbar-desktop,
+html body header .navbar-mobile-bar,
+html body header:hover .navbar-desktop,
+html body header:hover .navbar-mobile-bar,
+html body header.scrolled .navbar-desktop,
+html body header.scrolled .navbar-mobile-bar,
+html body header.scrolled:hover .navbar-desktop,
+html body header.scrolled:hover .navbar-mobile-bar {
+    background: rgba(0, 0, 0, 0.65) !important;
+}
