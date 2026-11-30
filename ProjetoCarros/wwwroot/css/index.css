@@ -286,3 +286,34 @@
         grid-template-columns: 1fr;
     }
 }
+/* ---------- Destaques: borda de cor + botão que preenche ---------- */
+.destaques-grid .destaque-card {
+    --cor: #00bda6;
+    border-top: 3px solid var(--cor);
+}
+
+    /* Os dois primeiros (elétricos) = verde-azulado, os dois últimos (híbridos) = amarelo */
+    .destaques-grid .destaque-card:nth-child(n+3) {
+        --cor: #d4af37;
+    }
+
+    /* Mantém a cor do topo no hover */
+    .destaques-grid .destaque-card:hover {
+        border-top-color: var(--cor) !important;
+    }
+
+.destaques-grid .destaque-btn {
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.destaques-grid .destaque-card:hover .destaque-btn {
+    border-color: var(--cor);
+}
+
+.destaques-grid .destaque-btn:hover {
+    background: var(--cor);
+    border-color: var(--cor);
+    color: #000;
+}
