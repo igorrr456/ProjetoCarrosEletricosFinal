@@ -138,3 +138,37 @@
         gap: 2rem;
     }
 }
+/* ---------- Números ---------- */
+.numeros-section {
+    background: #f1f1ef;
+    color: #0d0d0d;
+    padding: 3.5rem 0;
+}
+
+.numeros-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.numero-valor {
+    display: block;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.numero-label {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    .numeros-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 2rem;
+    }
+}
