@@ -56,7 +56,7 @@
                     @if (User.Identity.IsAuthenticated)
                     {
                         <li class="nav-item dropdown" style="list-style:none;">
-                            @if (User.FindFirst("NivelAcesso")?.Value == "Admin")
+                            @if (User.FindFirst("Nivel")?.Value == "Admin")
                             {
                                 <a class="nav-link dropdown-toggle text-white px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gerenciar</a>
                             }
@@ -65,7 +65,7 @@
                                 <a class="nav-link dropdown-toggle text-white px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Conta</a>
                             }
                             <ul class="dropdown-menu dropdown-menu-dark border-0 rounded-0 border-top border-white border-2 mt-0" style="background-color: black;">
-                                @if (User.FindFirst("NivelAcesso")?.Value == "Admin")
+                                @if (User.FindFirst("Nivel")?.Value == "Admin")
                                 {
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Carros" asp-action="Gerenciar">Cadastrar</a></li>
                                 }
