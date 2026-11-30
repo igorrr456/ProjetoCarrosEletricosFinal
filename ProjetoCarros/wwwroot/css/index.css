@@ -172,3 +172,117 @@
         row-gap: 2rem;
     }
 }
+/* ---------- Serviços ---------- */
+.servicos-section {
+    background: #0a0a0a;
+    color: #fff;
+    padding: 4.5rem 0;
+}
+
+.servicos-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.servicos-titulo {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.servicos-subtitulo {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin: 0;
+}
+
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Card */
+.servico-card {
+    --cor: #00bda6;
+    background: #151515;
+    border: 1px solid #222;
+    border-top: 3px solid var(--cor);
+    padding: 1.8rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.servico-card-amarelo {
+    --cor: #d4af37;
+}
+
+.servico-card:hover {
+    transform: translateY(-8px);
+    background: #1a1a1a;
+    border-color: #3a3a3a;
+    border-top-color: var(--cor);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.servico-nome {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+}
+
+.servico-desc {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #b5b5b5;
+    margin-bottom: 1.5rem;
+    flex-grow: 1; /* alinha os botões dos 3 cards no mesmo nível */
+}
+
+/* Botão */
+.servico-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    padding: 0.6rem 1.3rem;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.servico-seta {
+    display: inline-block;
+    transition: transform 0.25s;
+}
+
+.servico-card:hover .servico-btn {
+    border-color: var(--cor);
+}
+
+.servico-btn:hover {
+    background: var(--cor);
+    border-color: var(--cor);
+    color: #000;
+}
+
+    .servico-btn:hover .servico-seta {
+        transform: translateX(5px);
+    }
+
+@media (max-width: 768px) {
+    .servicos-section {
+        padding: 3rem 0;
+    }
+
+    .servicos-grid {
+        grid-template-columns: 1fr;
+    }
+}
