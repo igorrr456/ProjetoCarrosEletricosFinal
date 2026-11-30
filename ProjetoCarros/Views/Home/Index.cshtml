@@ -301,3 +301,41 @@
         </div>
     </div>
 </section>
+<!-- Serviços -->
+<section class="servicos-section">
+    <div class="container">
+
+        <div class="servicos-header">
+            <h2 class="servicos-titulo">Serviços</h2>
+            <p class="servicos-subtitulo">Tudo para você sair dirigindo, sem dor de cabeça.</p>
+        </div>
+
+        <div class="servicos-grid">
+
+            <article class="servico-card">
+                <h3 class="servico-nome">Agendamentos</h3>
+                <p class="servico-desc">Marque seu test drive em poucos passos, escolhendo o modelo, o dia e o horário.</p>
+                <a asp-controller="Servicos" asp-action="Agendamentos" class="servico-btn">
+                    Agendar <span class="servico-seta">→</span>
+                </a>
+            </article>
+
+            <article class="servico-card servico-card-amarelo">
+                <h3 class="servico-nome">Financiamento</h3>
+                <p class="servico-desc">Simule as parcelas do carro que você escolheu e veja quanto cabe no seu bolso.</p>
+                <a asp-controller="Servicos" asp-action="Financiamento" class="servico-btn">
+                    Simular <span class="servico-seta">→</span>
+                </a>
+            </article>
+
+            <article class="servico-card">
+                <h3 class="servico-nome">Carregamento</h3>
+                <p class="servico-desc">Informações sobre carregadores, tempo de recarga e instalação na sua casa.</p>
+                <a asp-controller="Servicos" asp-action="Carregamento" class="servico-btn">
+                    Saiba mais <span class="servico-seta">→</span>
+                </a>
+            </article>
+
+        </div>
+    </div>
+</section>
