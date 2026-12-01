@@ -1,114 +1,129 @@
-﻿@model List<ProjetoCarros.Models.Carro>
+@model List<ProjetoCarros.Models.Carro>
 @*
     VIEW: Carros/Gerenciar.cshtml
     MODEL: List<Carro> — todos os carros para o admin ver
-    FUNÇÃO: Painel administrativo. Tabela com botões de Editar e Deletar.
+    FUNÇÃO: Painel administrativo. Tabela com botões de Editar e Remover.
     Protegida pelo [Authorize] no controller + verificação manual de "Admin".
+    VISUAL: mesmo padrão das views de agendamento (hero cinza + card arredondado).
 *@
 @{
     ViewData["Title"] = "Gerenciar Carros";
+    var ptBR = new System.Globalization.CultureInfo("pt-BR");
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/Agendamento.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Carros.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/header-cinza.css" asp-append-version="true" />
 }
 
-<div class="section-header">
-    <div>
-        <div class="eyebrow">// painel admin</div>
-        <h1 class="page-title">Gerenciar carros</h1>
-        <p class="subtitle">@Model.Count carro(s) cadastrado(s) no sistema</p>
-    </div>
-    <!-- Botão de criar novo carro — ação principal da tela -->
-    <a asp-action="Criar" class="btn btn-primary">+ Novo carro</a>
-</div>
+<!-- HERO: mesma estrutura da tela de Novo Agendamento -->
+<section class="ag-hero ger-hero">
+    <div class="container">
+        <div class="row align-items-center gy-4">
 
-@if (Model.Count == 0)
-{
-    <div class="empty-state">
-        <div class="empty-icon">[ ]</div>
-        <p>Nenhum carro cadastrado ainda.</p>
-        <a asp-action="Criar" class="btn btn-primary" style="margin-top:1rem">Cadastrar primeiro carro</a>
+            <div class="col-lg-8">
+                <p class="ger-eyebrow">// painel admin</p>
+                <h1 class="ag-titulo">GERENCIAR CARROS</h1>
+                <p class="ag-subtitulo mb-0">@Model.Count carro(s) cadastrado(s) no sistema</p>
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+                <a asp-action="Criar" class="ag-btn-agendar">
+                    Novo carro
+                    <i class="bi bi-plus-lg"></i>
+                </a>
+            </div>
+
+        </div>
     </div>
-}
-else
-{
-    <!--
-        TABELA ADMIN
-        Cada linha tem: imagem thumbnail, nome, marca, categoria, preço e ações.
-        O botão Deletar usa um <form> com POST + AntiForgeryToken para segurança
-        — nunca delete com GET, pois qualquer link poderia acionar a exclusão.
-    -->
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>Imagem</th>
-                    <th>Nome</th>
-                    <th>Marca</th>
-                    <th>Categoria</th>
-                    <th>Preço</th>
-                    <th>Cadastro</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var carro in Model)
-                {
-                    <tr>
-                        <!-- Thumbnail da imagem -->
-                        <td>
-                            @if (!string.IsNullOrEmpty(carro.Imagem))
+</section>
+
+<section class="ag-passos-section">
+    <div class="container">
+        <div class="ag-passos-card">
+
+            @if (Model.Count == 0)
+            {
+                <div class="ger-vazio">
+                    <i class="bi bi-car-front"></i>
+                    <p>Nenhum carro cadastrado ainda.</p>
+                    <a asp-action="Criar" class="ag-btn-agendar">
+                        Cadastrar primeiro carro
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            }
+            else
+            {
+                <!--
+                    TABELA ADMIN
+                    Cada linha: thumbnail, nome, marca, categoria, preço, cadastro e ações.
+                    Remover usa <form> com POST (o tag helper já injeta o AntiForgeryToken)
+                    — nunca delete com GET, pois qualquer link poderia acionar a exclusão.
+                -->
+                <div class="table-responsive">
+                    <table class="table ger-tabela align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Imagem</th>
+                                <th>Nome</th>
+                                <th>Marca</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Cadastro</th>
+                                <th class="text-end">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var carro in Model)
                             {
-                                <img src="@carro.Imagem" alt="@carro.Nome"
-                                     style="width:64px;height:44px;object-fit:cover;
-                                border-radius:4px;border:1px solid var(--border)" />
+                                <tr>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(carro.Imagem))
+                                        {
+                                            <img src="@carro.Imagem" alt="@carro.Nome" class="ger-thumb" />
+                                        }
+                                        else
+                                        {
+                                            <div class="ger-thumb ger-thumb-vazia">N/A</div>
+                                        }
+                                    </td>
+
+                                    <td class="ger-nome">@carro.Nome</td>
+                                    <td class="ger-muted">@carro.Marca</td>
+
+                                    <td>
+                                        <span class="ger-badge badge-@carro.Categoria">@carro.Categoria</span>
+                                    </td>
+
+                                    <td class="ger-preco">@carro.Preco.ToString("C", ptBR)</td>
+
+                                    <td class="ger-muted">@carro.DataCadastro.ToString("dd/MM/yyyy")</td>
+
+                                    <td>
+                                        <div class="ger-acoes">
+                                            <a asp-action="Editar" asp-route-id="@carro.Id"
+                                               class="btn btn-sm btn-outline-dark">
+                                                <i class="bi bi-pencil"></i> Editar
+                                            </a>
+
+                                            <!-- O nome vai em data-attribute: evita quebrar o JS com aspas no nome -->
+                                            <form asp-action="Deletar" asp-route-id="@carro.Id" method="post"
+                                                  data-nome="@carro.Nome"
+                                                  onsubmit="return confirm('Remover ' + this.dataset.nome + '? Esta ação não pode ser desfeita.')">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-trash"></i> Remover
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
                             }
-                            else
-                            {
-                                <div style="width:64px;height:44px;background:var(--border);
-                                    border-radius:4px;display:flex;align-items:center;
-                                    justify-content:center;color:var(--muted);font-size:0.6rem">
-                                    N/A
-                                </div>
-                            }
-                        </td>
+                        </tbody>
+                    </table>
+                </div>
+            }
 
-                        <td style="font-weight:500">@carro.Nome</td>
-                        <td style="color:var(--muted)">@carro.Marca</td>
-
-                        <td>
-                            <!-- Badge de categoria com cor dinâmica -->
-                            <span class="badge badge-@carro.Categoria">@carro.Categoria</span>
-                        </td>
-
-                        <td style="font-family:'JetBrains Mono',monospace;color:var(--accent)">
-                            @carro.Preco.ToString("C", new System.Globalization.CultureInfo("pt-BR"))
-                        </td>
-
-                        <td style="color:var(--muted);font-size:0.8rem">
-                            <!-- Só a data, sem hora -->
-                            @carro.DataCadastro.ToString("dd/MM/yyyy")
-                        </td>
-
-                        <td>
-                            <div class="td-actions">
-                                <!-- EDITAR: GET com o id do carro na URL -->
-                                <a asp-action="Editar" asp-route-id="@carro.Id"
-                                   class="btn btn-outline btn-sm">Editar</a>
-
-                                <!--
-                                    DELETAR: POST com AntiForgeryToken.
-                                    O confirm() do JS evita exclusão acidental.
-                                    asp-route-id passa o Id do carro para o controller.
-                                -->
-                                <form asp-action="Deletar" asp-route-id="@carro.Id"
-                                      method="post" style="display:inline"
-                                      onsubmit="return confirm('Remover @Html.Raw(carro.Nome.Replace("'", "\\'") ?? "")? Esta ação não pode ser desfeita.')">
-                                    @Html.AntiForgeryToken()
-                                    <button type="submit" class="btn btn-danger btn-sm">Remover</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+        </div>
     </div>
-}
+</section>
