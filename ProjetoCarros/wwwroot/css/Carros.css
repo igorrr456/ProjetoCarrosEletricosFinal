@@ -1,0 +1,299 @@
+/*
+    Carros.css — admin de carros (Gerenciar / Criar / Editar)
+    Tema escuro, mesmas cores do Index: fundo #0a0a0a, card #151515,
+    detalhes em verde-azulado (#00bda6) e dourado (#d4af37).
+    Complementa o Agendamento.css (hero, título, botão e card vêm de lá).
+    Prefixos: ger- = tela Gerenciar | cf- = formulário (Criar/Editar)
+*/
+
+/* ===================== HERO ===================== */
+/* padding-top maior: o header é fixo (~84px) e cobre o topo da página */
+.ger-hero.ag-hero {
+    background-color: #0a0a0a;
+    border-bottom: 1px solid #222;
+    padding: 130px 0 56px;
+}
+
+.ger-hero .ag-titulo {
+    color: #fff;
+}
+
+.ger-hero .ag-subtitulo {
+    color: #aaa;
+}
+
+.ger-eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem;
+    color: #00bda6;
+    margin-bottom: 8px;
+}
+
+/* ===================== SEÇÃO + CARD ===================== */
+.ger-hero ~ .ag-passos-section {
+    background-color: #0a0a0a;
+}
+
+    .ger-hero ~ .ag-passos-section .ag-passos-card {
+        background-color: #151515;
+        border: 1px solid #222;
+        border-top: 3px solid #00bda6;
+        border-radius: 12px;
+    }
+
+    /* ===================== BOTÕES ===================== */
+    /* botão branco sobre fundo escuro; no hover vira verde-azulado */
+    .ger-hero .ag-btn-agendar,
+    .ger-hero ~ .ag-passos-section .ag-btn-agendar {
+        background-color: #fff;
+        color: #111;
+    }
+
+        .ger-hero .ag-btn-agendar:hover,
+        .ger-hero ~ .ag-passos-section .ag-btn-agendar:hover {
+            background-color: #00bda6;
+            color: #000;
+        }
+
+    .ger-hero ~ .ag-passos-section .btn-outline-dark {
+        color: #fff;
+        border-color: #555;
+    }
+
+        .ger-hero ~ .ag-passos-section .btn-outline-dark:hover {
+            background-color: #fff;
+            border-color: #fff;
+            color: #111;
+        }
+
+/* ===================== GERENCIAR: TABELA ===================== */
+.ger-tabela {
+    --bs-table-color: #e5e5e5;
+    --bs-table-bg: transparent;
+    font-size: 0.92rem;
+}
+
+    .ger-tabela thead th {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #aaa;
+        border-bottom: 2px solid #2a2a2a;
+        white-space: nowrap;
+    }
+
+    .ger-tabela tbody td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #222;
+    }
+
+    .ger-tabela tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .ger-tabela tbody tr:hover > td {
+        background-color: #1a1a1a;
+    }
+
+    .ger-tabela td.ger-nome {
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .ger-tabela td.ger-muted {
+        color: #aaa;
+        font-size: 0.85rem;
+    }
+
+    .ger-tabela td.ger-preco {
+        font-weight: 600;
+        color: #fff;
+        white-space: nowrap;
+    }
+
+.ger-thumb {
+    width: 64px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #2a2a2a;
+    display: block;
+}
+
+.ger-thumb-vazia {
+    background-color: #222;
+    color: #888;
+    font-size: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* badge: verde-azulado (elétricos) e dourado (híbridos), como no Index */
+.ger-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #00bda6;
+    color: #00bda6;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+    .ger-badge.badge-PHEV,
+    .ger-badge.badge-HEV,
+    .ger-badge.badge-MHEV {
+        border-color: #d4af37;
+        color: #d4af37;
+    }
+
+.ger-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+    .ger-acoes form {
+        margin: 0;
+    }
+
+/* ===================== GERENCIAR: ESTADO VAZIO ===================== */
+.ger-vazio {
+    text-align: center;
+    padding: 32px 0;
+    color: #aaa;
+}
+
+    .ger-vazio i {
+        font-size: 2.5rem;
+        display: block;
+        margin-bottom: 8px;
+        color: #00bda6;
+    }
+
+    .ger-vazio .ag-btn-agendar {
+        margin-top: 8px;
+    }
+
+/* ===================== FORMULÁRIO (Criar / Editar) ===================== */
+.cf-voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+    .cf-voltar:hover {
+        color: #00bda6;
+    }
+
+.cf-form {
+    max-width: 760px;
+    margin: 0 auto; /* centraliza o formulário dentro do card */
+}
+
+.cf-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.cf-input {
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    background-color: #0a0a0a;
+    color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .cf-input::placeholder {
+        color: #666;
+    }
+
+    .cf-input:focus {
+        background-color: #0a0a0a;
+        color: #fff;
+        border-color: #00bda6;
+        box-shadow: 0 0 0 3px rgba(0, 189, 166, 0.2);
+    }
+
+    /* autofill do navegador pinta o campo de azul claro; mantém escuro */
+    .cf-input:-webkit-autofill,
+    .cf-input:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0 1000px #0a0a0a inset;
+        -webkit-text-fill-color: #fff;
+        caret-color: #fff;
+    }
+
+    .cf-input option {
+        background-color: #151515;
+        color: #fff;
+    }
+
+    /* seta do select em cinza claro (a padrão do Bootstrap some no escuro) */
+    .cf-input.form-select {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cccccc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    }
+
+    /* botão "Escolher arquivo" */
+    .cf-input::file-selector-button {
+        background-color: #222;
+        color: #fff;
+        border: 0;
+    }
+
+.cf-ajuda {
+    margin: 6px 0 0;
+    font-size: 0.78rem;
+    color: #9a9a9a;
+}
+
+.cf-erro {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: #f87171;
+}
+
+.cf-preview {
+    display: block;
+    margin-top: 12px;
+    max-width: 280px;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #2a2a2a;
+}
+
+.cf-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.cf-cancelar {
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* ===================== RESPONSIVO ===================== */
+@media (max-width: 991.98px) {
+    .ger-hero.ag-hero {
+        padding: 110px 0 40px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cf-acoes > * {
+        width: 100%;
+        justify-content: center;
+    }
+}
