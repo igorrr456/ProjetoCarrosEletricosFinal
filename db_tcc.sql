@@ -45,7 +45,7 @@ CREATE TABLE tb_carro (
     id_marca INT NOT NULL,
     id_categoria INT NOT NULL,
     descricao TEXT,
-    ano INT NOT NULL DEFAULT (YEAR(CURRENT_DATE)),
+    ano INT NOT NULL DEFAULT (YEAR(CURRENT_DATE())),
     data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP,
     imagem VARCHAR(250),
     disponivel BOOL DEFAULT TRUE,
@@ -172,23 +172,48 @@ BEGIN
     WHERE id_usuario = p_id_usuario;
 END $$
 
--- LOGIN DO USUÁRIO (VIA EMAIL (FUNCIONÁRIO) OU VIA CPF(FUNCIONÁRIO))
-CREATE PROCEDURE sp_autenticar_usuario(
-    IN p_login VARCHAR(150)
+CREATE PROCEDURE sp_login_usuario(
+    IN p_email VARCHAR(150)
 )
 BEGIN
     SELECT
         u.id_usuario,
         u.nome,
-        u.email,
-        u.senha,
+		u.email,
+        u.senha AS senha_hash,
         u.nivel,
-        f.cpf
+        EXISTS (
+            SELECT 1 FROM tb_funcionario f
+            WHERE f.id_usuario = u.id_usuario
+        ) AS is_funcionario
     FROM tb_usuario u
-    LEFT JOIN tb_funcionario f
+    WHERE u.email = TRIM(p_email)
+      AND u.ativo = TRUE
+      AND u.deletado_em IS NULL
+    LIMIT 1;
+END $$
+
+CREATE PROCEDURE sp_login_funcionario(
+    IN p_cpf VARCHAR(14)
+)
+BEGIN
+    DECLARE v_cpf VARCHAR(14);
+
+    SET v_cpf = REPLACE(REPLACE(REPLACE(TRIM(p_cpf), '.', ''), '-', ''), ' ', '');
+
+    SELECT
+        u.id_usuario,
+        u.nome,
+		u.email,
+        u.senha AS senha_hash,
+        u.nivel
+    FROM tb_funcionario f
+    INNER JOIN tb_usuario u
         ON u.id_usuario = f.id_usuario
-    WHERE (u.email = p_login OR f.cpf = p_login)
-      AND u.ativo = TRUE;
+    WHERE REPLACE(REPLACE(REPLACE(f.cpf, '.', ''), '-', ''), ' ', '') = v_cpf
+      AND u.ativo = TRUE
+      AND u.deletado_em IS NULL
+    LIMIT 1;
 END $$
 
 /*
