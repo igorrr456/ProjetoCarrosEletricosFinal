@@ -10,26 +10,26 @@ namespace ProjetoCarros.Models
         [Required(ErrorMessage = "O nome é obrigatório")]
         public string Nome { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "A marca é obrigatória")]
+        [Range(1, int.MaxValue, ErrorMessage = "Selecione uma marca")]
         public int IdMarca { get; set; }
 
         // Nome da marca para exibição nas Views
         public string? Marca { get; set; }
 
-        [Required(ErrorMessage = "A categoria é obrigatória")]
+        [Range(1, int.MaxValue, ErrorMessage = "Selecione uma categoria")]
         public int IdCategoria { get; set; }
 
         // Nome da categoria para exibição nas Views
         public string? Categoria { get; set; }
 
-        [Required(ErrorMessage = "O ano é obrigatório")]
+        [Range(1900, 2100, ErrorMessage = "Informe um ano válido")]
         public int Ano { get; set; }
 
         public string? Descricao { get; set; }
 
         public string? Imagem { get; set; }
 
-        [Required(ErrorMessage = "O preço é obrigatório")]
+        [Range(0.01, 999999999, ErrorMessage = "Informe um preço válido")]
         public decimal Preco { get; set; }
 
         public DateTime DataCadastro { get; set; }
