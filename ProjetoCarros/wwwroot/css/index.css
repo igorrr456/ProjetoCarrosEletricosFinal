@@ -317,3 +317,49 @@
     border-color: var(--cor);
     color: #000;
 }
+/* ---------- CTA final ---------- */
+.cta-final-section {
+    background: #00bda6;
+    color: #0a0a0a;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.cta-final-titulo {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.6rem;
+}
+
+.cta-final-texto {
+    font-size: 0.9rem;
+    margin-bottom: 1.8rem;
+}
+
+.cta-final-btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: #0a0a0a;
+    color: #fff;
+    border: 2px solid #0a0a0a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+}
+
+    .cta-final-btn:hover {
+        background: transparent;
+        color: #0a0a0a;
+        opacity: 1;
+    }
+
+@media (max-width: 768px) {
+    .cta-final-section {
+        padding: 3.5rem 0;
+    }
+}
