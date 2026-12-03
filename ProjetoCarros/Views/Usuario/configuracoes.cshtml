@@ -1,53 +1,91 @@
 ﻿@model ProjetoCarros.Models.Usuario
+@{
+    ViewData["Title"] = "Alterar Senha";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
 
-<div class="container mt-5">
+@section Styles {
+    <link rel="stylesheet" href="~/css/logar.css" asp-append-version="true" />
+    <style>
+        .config-dados {
+            margin: 8px 0 20px;
+        }
 
-    <div class="text-center mb-4">
-        <i class="bi bi-person-circle"
-           style="font-size:80px;"></i>
-    </div>
+            .config-dados summary {
+                cursor: pointer;
+                margin-bottom: 16px;
+            }
 
-    <div class="card shadow-sm p-4">
+        .config-excluir {
+            display: block;
+            margin-top: 24px;
+            text-align: center;
+            color: #dc3545;
+        }
+    </style>
+}
 
-        <h2 class="mb-1 text-dark">@Model.Nome</h2>
-        <p class="text-muted dark">@Model.Email</p>
+<section class="logar-section">
+    <div class="container">
+        <h1 class="logar-titulo">ALTERAR SENHA</h1>
+        <p class="logar-subtexto">Conta: @Model.Email</p>
 
-        <hr />
-
-        <form asp-action="EditarPerfil" method="post">
+        <form asp-action="EditarPerfil" method="post" class="logar-form">
+            <div asp-validation-summary="All" class="text-danger logar-erro"></div>
 
             <input type="hidden" asp-for="Id" />
 
-            <div class="mb-3">
-                <label class="form-label">Nome</label>
-                <input asp-for="Nome" class="form-control" />
+            <div class="logar-campo">
+                <label for="novaSenha" class="logar-label">NOVA SENHA</label>
+                <input id="novaSenha" name="novaSenha" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" class="logar-input" />
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input asp-for="Email" class="form-control" />
+            <div class="logar-campo">
+                <label for="confirmarSenha" class="logar-label">CONFIRMAR NOVA SENHA</label>
+                <input id="confirmarSenha" type="password" autocomplete="new-password" placeholder="Repita a nova senha" class="logar-input" />
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Nova Senha</label>
-                <input type="password"
-                       name="novaSenha"
-                       class="form-control"
-                       placeholder="Digite apenas se desejar alterar" />
-            </div>
+            <details class="config-dados">
+                <summary class="logar-label">EDITAR NOME E E-MAIL</summary>
 
-            <button type="submit" class="btn btn-dark">
-                Salvar Alterações
-            </button>
-         
+                <div class="logar-campo">
+                    <label asp-for="Nome" class="logar-label">NOME</label>
+                    <input asp-for="Nome" type="text" class="logar-input" />
+                    <span asp-validation-for="Nome" class="text-danger logar-erro"></span>
+                </div>
+
+                <div class="logar-campo">
+                    <label asp-for="Email" class="logar-label">E-MAIL</label>
+                    <input asp-for="Email" type="email" class="logar-input" />
+                    <span asp-validation-for="Email" class="text-danger logar-erro"></span>
+                </div>
+            </details>
+
+            <button type="submit" class="logar-botao">SALVAR ALTERAÇÕES</button>
 
             <a asp-action="DeletarConta"
-               class="btn btn-danger ms-2">
-                Excluir Conta
+               class="config-excluir"
+               onclick="return confirm('Tem certeza que deseja excluir sua conta? Essa ação não pode ser desfeita.');">
+                Excluir minha conta
             </a>
-
         </form>
-
     </div>
+</section>
 
-</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        const novaSenha = document.getElementById('novaSenha');
+        const confirmarSenha = document.getElementById('confirmarSenha');
+
+        function conferirSenhas() {
+            confirmarSenha.setCustomValidity(
+                novaSenha.value === confirmarSenha.value ? '' : 'As senhas não conferem.');
+        }
+
+        novaSenha.addEventListener('input', conferirSenhas);
+        confirmarSenha.addEventListener('input', conferirSenhas);
+    </script>
+}
