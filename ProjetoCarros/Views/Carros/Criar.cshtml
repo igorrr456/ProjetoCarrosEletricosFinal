@@ -11,15 +11,21 @@
     asp-for="Nome" faz duas coisas:
       1. Gera o atributo name="Nome" correto para o binding
       2. Exibe erros de validação vinculados àquele campo
+
+    ATENÇÃO: os <select> de marca e categoria usam IdMarca e IdCategoria
+    (os números que o banco espera na FK), e não os nomes em texto.
+    Os ids abaixo seguem a ordem do INSERT em tb_marca e tb_categoria.
+    Se no seu banco os ids forem outros, ajuste os números aqui.
 *@
 @{
     ViewData["Title"] = "Novo Carro";
 
-    var marcas = new[] {
-        "BYD", "Tesla", "GWM", "Geely", "Chery", "GAC Aion",
-        "Leapmotor", "Jaecoo", "Toyota", "Volvo", "Renault",
-        "Hyundai", "Kia", "BMW", "Mercedes-Benz", "Chevrolet",
-        "Fiat", "Ford", "Volkswagen"
+    var marcas = new (int Id, string Nome)[] {
+        (1, "BYD"), (2, "Tesla"), (3, "GWM"), (4, "Geely"), (5, "Chery"),
+        (6, "GAC Aion"), (7, "Leapmotor"), (8, "Jaecoo"), (9, "Toyota"),
+        (10, "Volvo"), (11, "Renault"), (12, "Hyundai"), (13, "Kia"),
+        (14, "BMW"), (15, "Mercedes-Benz"), (16, "Chevrolet"), (17, "Fiat"),
+        (18, "Ford"), (19, "Volkswagen")
     };
 }
 @section Styles {
@@ -64,31 +70,31 @@
                         <span asp-validation-for="Nome" class="cf-erro"></span>
                     </div>
 
-                    <!-- MARCA — mesmas opções do ENUM do banco -->
+                    <!-- MARCA — value é o id da marca no banco -->
                     <div class="col-md-6">
-                        <label class="form-label cf-label" asp-for="Marca">Marca</label>
-                        <select class="form-select cf-input" asp-for="Marca">
-                            <option value="">-- Selecione a marca --</option>
-                            @foreach (var marca in marcas)
+                        <label class="form-label cf-label" asp-for="IdMarca">Marca</label>
+                        <select class="form-select cf-input" asp-for="IdMarca">
+                            <option value="0">-- Selecione a marca --</option>
+                            @foreach (var m in marcas)
                             {
-                                <option value="@marca">@marca</option>
+                                <option value="@m.Id">@m.Nome</option>
                             }
                         </select>
-                        <span asp-validation-for="Marca" class="cf-erro"></span>
+                        <span asp-validation-for="IdMarca" class="cf-erro"></span>
                     </div>
 
-                    <!-- CATEGORIA — ENUMs do banco com legenda explicativa -->
+                    <!-- CATEGORIA — value é o id da categoria no banco -->
                     <div class="col-md-6">
-                        <label class="form-label cf-label" asp-for="Categoria">Categoria / Tecnologia</label>
-                        <select class="form-select cf-input" asp-for="Categoria">
-                            <option value="">-- Selecione a categoria --</option>
-                            <option value="BEV">BEV — Battery Electric (100% elétrico)</option>
-                            <option value="FCEV">FCEV — Fuel Cell Electric (hidrogênio)</option>
-                            <option value="PHEV">PHEV — Plug-in Hybrid</option>
-                            <option value="HEV">HEV — Full Hybrid</option>
-                            <option value="MHEV">MHEV — Mild Hybrid</option>
+                        <label class="form-label cf-label" asp-for="IdCategoria">Categoria / Tecnologia</label>
+                        <select class="form-select cf-input" asp-for="IdCategoria">
+                            <option value="0">-- Selecione a categoria --</option>
+                            <option value="1">BEV — Battery Electric (100% elétrico)</option>
+                            <option value="2">FCEV — Fuel Cell Electric (hidrogênio)</option>
+                            <option value="3">PHEV — Plug-in Hybrid</option>
+                            <option value="4">HEV — Full Hybrid</option>
+                            <option value="5">MHEV — Mild Hybrid</option>
                         </select>
-                        <span asp-validation-for="Categoria" class="cf-erro"></span>
+                        <span asp-validation-for="IdCategoria" class="cf-erro"></span>
                     </div>
 
                     <!-- PREÇO -->
@@ -97,6 +103,14 @@
                         <input class="form-control cf-input" asp-for="Preco" type="number"
                                step="0.01" min="0" placeholder="0,00" />
                         <span asp-validation-for="Preco" class="cf-erro"></span>
+                    </div>
+
+                    <!-- ANO -->
+                    <div class="col-md-6">
+                        <label class="form-label cf-label" asp-for="Ano">Ano</label>
+                        <input class="form-control cf-input" asp-for="Ano" type="number"
+                               min="1900" max="2100" placeholder="2026" />
+                        <span asp-validation-for="Ano" class="cf-erro"></span>
                     </div>
 
                     <!-- DESCRIÇÃO -->
