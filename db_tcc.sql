@@ -586,3 +586,28 @@ BEGIN
 END $$
 
 DELIMITER ;
+
+SELECT * FROM tb_usuario;
+
+
+UPDATE tb_usuario
+SET nivel = 'Admin'
+WHERE email = 'adm@email.com';
+
+SELECT * FROM tb_marca;
+SELECT * FROM tb_categoria;
+INSERT INTO tb_marca (nome_marca) VALUES
+('BYD'), ('Tesla'), ('GWM'), ('Geely'), ('Chery'), ('GAC Aion'),
+('Leapmotor'), ('Jaecoo'), ('Toyota'), ('Volvo'), ('Renault'),
+('Hyundai'), ('Kia'), ('BMW'), ('Mercedes-Benz'), ('Chevrolet'),
+('Fiat'), ('Ford'), ('Volkswagen');
+
+INSERT INTO tb_categoria (nome_categoria, hibrido) VALUES
+('BEV', FALSE),
+('FCEV', FALSE),
+('PHEV', TRUE),
+('HEV', TRUE),
+('MHEV', TRUE);
+
+SELECT * FROM tb_marca;
+SELECT * FROM tb_categoria;
