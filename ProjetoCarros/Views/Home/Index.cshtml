@@ -1,3 +1,12 @@
+@using System.Globalization
+@using ProjetoCarros.Models
+@{
+    var ptBR = new CultureInfo("pt-BR");
+    var eletricos = (List<Carro>)ViewBag.Eletricos;
+    var hibridos = (List<Carro>)ViewBag.Hibridos;
+}
+
+
 @{
     ViewData["Title"] = "Home Page";
 }
@@ -234,48 +243,55 @@
 
         <div class="destaques-grid">
 
-            <article class="destaque-card">
-                <div class="destaque-midia">
-                    @* Troque pelo: <img src="~/images/carros/modelo1.jpg" alt="[MODELO 1]" /> *@
-                    [ foto do veículo ]
-                </div>
-                <div class="destaque-corpo">
-                    <span class="destaque-tag destaque-tag-eletrico">100% Elétrico</span>
-                    <h3 class="destaque-nome">[MODELO 1]</h3>
-                    <p class="destaque-info">Autonomia: [XXX] km<br />A partir de [PREÇO]</p>
-                    <a asp-controller="Carros" asp-action="CarrosEletricos" class="destaque-btn">Ver detalhes</a>
-                </div>
-            </article>
+            @foreach (var c in eletricos)
+            {
+                <article class="destaque-card">
+                    <div class="destaque-midia">
+                        @if (!string.IsNullOrEmpty(c.Imagem))
+                        {
+                            <img src="@c.Imagem" alt="@c.Nome" />
+                        }
+                        else
+                        {
+                            <span>[ sem foto ]</span>
+                        }
+                    </div>
+                    <div class="destaque-corpo">
+                        <span class="destaque-tag destaque-tag-eletrico">100% Elétrico</span>
+                        <h3 class="destaque-nome">@c.Nome</h3>
+                        <p class="destaque-info">
+                            @c.Marca • @c.Ano<br />
+                            A partir de @c.Preco.ToString("C0", ptBR)
+                        </p>
+                        <a asp-controller="Carros" asp-action="CarrosEletricos" class="destaque-btn">Ver detalhes</a>
+                    </div>
+                </article>
+            }
 
-            <article class="destaque-card">
-                <div class="destaque-midia">[ foto do veículo ]</div>
-                <div class="destaque-corpo">
-                    <span class="destaque-tag destaque-tag-eletrico">100% Elétrico</span>
-                    <h3 class="destaque-nome">[MODELO 2]</h3>
-                    <p class="destaque-info">Autonomia: [XXX] km<br />A partir de [PREÇO]</p>
-                    <a asp-controller="Carros" asp-action="CarrosEletricos" class="destaque-btn">Ver detalhes</a>
-                </div>
-            </article>
-
-            <article class="destaque-card">
-                <div class="destaque-midia">[ foto do veículo ]</div>
-                <div class="destaque-corpo">
-                    <span class="destaque-tag destaque-tag-hibrido">Híbrido</span>
-                    <h3 class="destaque-nome">[MODELO 3]</h3>
-                    <p class="destaque-info">Autonomia: [XXX] km<br />A partir de [PREÇO]</p>
-                    <a asp-controller="Carros" asp-action="CarrosHibridos" class="destaque-btn">Ver detalhes</a>
-                </div>
-            </article>
-
-            <article class="destaque-card">
-                <div class="destaque-midia">[ foto do veículo ]</div>
-                <div class="destaque-corpo">
-                    <span class="destaque-tag destaque-tag-hibrido">Híbrido</span>
-                    <h3 class="destaque-nome">[MODELO 4]</h3>
-                    <p class="destaque-info">Autonomia: [XXX] km<br />A partir de [PREÇO]</p>
-                    <a asp-controller="Carros" asp-action="CarrosHibridos" class="destaque-btn">Ver detalhes</a>
-                </div>
-            </article>
+            @foreach (var c in hibridos)
+            {
+                <article class="destaque-card">
+                    <div class="destaque-midia">
+                        @if (!string.IsNullOrEmpty(c.Imagem))
+                        {
+                            <img src="@c.Imagem" alt="@c.Nome" />
+                        }
+                        else
+                        {
+                            <span>[ sem foto ]</span>
+                        }
+                    </div>
+                    <div class="destaque-corpo">
+                        <span class="destaque-tag destaque-tag-hibrido">Híbrido</span>
+                        <h3 class="destaque-nome">@c.Nome</h3>
+                        <p class="destaque-info">
+                            @c.Marca • @c.Ano<br />
+                            A partir de @c.Preco.ToString("C0", ptBR)
+                        </p>
+                        <a asp-controller="Carros" asp-action="CarrosHibridos" class="destaque-btn">Ver detalhes</a>
+                    </div>
+                </article>
+            }
 
         </div>
     </div>
