@@ -1,0 +1,74 @@
+@model ProjetoCarros.Models.AnaliseCreditoViewModel
+
+    ViewData["Title"] = "Finalizar compra";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/header-cinza.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/comprar.css" asp-append-version="true" />
+}
+
+<section class="cmp-hero">
+    <div class="container">
+        <h1 class="cmp-titulo">FINALIZAR COMPRA</h1>
+        <p class="cmp-subtitulo">Responda algumas perguntas e veja na hora se o seu crédito é aprovado</p>
+    </div>
+</section>
+
+<section class="cmp-section">
+    <div class="container">
+        <div class="row g-4">
+
+            @* ===== Resumo do carro (sempre visível) ===== *@
+            <div class="col-lg-5">
+                <aside class="cmp-carro">
+                    <div class="cmp-carro-img">
+                        @if (!string.IsNullOrEmpty(Model.Imagem))
+                        {
+                            <img src="@Model.Imagem" alt="@Model.NomeCarro" />
+                        }
+                    </div>
+                    <div class="cmp-carro-body">
+                        <span class="cmp-marca">@Model.Marca</span>
+                        <h2 class="cmp-nome">@Model.NomeCarro</h2>
+                        <p class="cmp-preco">R$ @Model.Preco.ToString("N2")</p>
+
+                        <dl class="cmp-live">
+                            <div><dt>Entrada</dt><dd id="liveEntrada">—</dd></div>
+                            <div><dt>Financiado</dt><dd id="liveFinanciado">—</dd></div>
+                            <div class="destaque"><dt>Parcela</dt><dd id="liveParcela">—</dd></div>
+                        </dl>
+                        <p class="cmp-aviso">Simulação fictícia para fins acadêmicos.</p>
+                    </div>
+                </aside>
+            </div>
+
+            @* ===== Wizard ===== *@
+            <div class="col-lg-7">
+                <form id="cmp" class="cmp-wizard" asp-action="Comprar" method="post" novalidate
+                      data-preco="@Model.Preco.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                    <input type="hidden" asp-for="IdCarro" />
+                    <input type="hidden" name="Cpf" id="hCpf" />
+                    <input type="hidden" name="Telefone" id="hTelefone" />
+                    <input type="hidden" name="Renda" id="hRenda" />
+                    <input type="hidden" name="PercentualEntrada" id="hEntrada" />
+                    <input type="hidden" name="Parcelas" id="hParcelas" />
+
+                    <div class="cmp-topo">
+                        <button type="button" id="cmpBack" class="cmp-voltar" aria-label="Voltar">
+                            <i class="bi bi-arrow-left"></i> Voltar
+                        </button>
+                        <span id="cmpCount" class="cmp-count"></span>
+                    </div>
+                    <div class="cmp-prog"><span id="cmpProg"></span></div>
+
+                    <div id="cmpBody" class="cmp-body"></div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/comprar.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,135 @@
+@model ProjetoCarros.Models.AnaliseCreditoViewModel
+@{
+    ViewData["Title"] = "Resultado da análise";
+
+    var classe = Model.Status switch
+    {
+        "Aprovado" => "res-ok",
+        "Em análise" => "res-analise",
+        _ => "res-recusado"
+    };
+
+    var icone = Model.Status switch
+    {
+        "Aprovado" => "bi-check-circle-fill",
+        "Em análise" => "bi-hourglass-split",
+        _ => "bi-x-circle-fill"
+    };
+
+    var pctRenda = Model.Renda > 0 ? (Model.ValorParcela / Model.Renda) * 100m : 0m;
+
+    // troque pelo número real da loja (55 + DDD + número, só dígitos)
+    var whatsapp = "5511999999999";
+    var msgZap = Uri.EscapeDataString(
+        $"Olá! Tenho interesse no {Model.Marca} {Model.NomeCarro} ({Model.Parcelas}x de R$ {Model.ValorParcela:N2}) e minha análise ficou 'Em análise'.");
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/header-cinza.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/comprar.css" asp-append-version="true" />
+    <style>
+        .res-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .res-ok .res-status { background: #dcfce7; color: #166534; }
+        .res-analise .res-status { background: #fef3c7; color: #92400e; }
+        .res-recusado .res-status { background: #fee2e2; color: #991b1b; }
+
+        .res-acoes { display: grid; gap: 10px; margin-top: 8px; }
+
+        a.cmp-btn { text-decoration: none; }
+
+        .cmp-btn-sec {
+            background-color: transparent;
+            color: #111;
+            border: 1.5px solid #d1d5db;
+        }
+
+        .cmp-btn-sec:hover {
+            background-color: #fff;
+            color: #111;
+            border-color: #111;
+        }
+
+        .cmp-btn-zap { background-color: #16a34a; }
+        .cmp-btn-zap:hover { background-color: #15803d; }
+    </style>
+}
+
+<section class="cmp-hero">
+    <div class="container">
+        <h1 class="cmp-titulo">RESULTADO DA ANÁLISE</h1>
+        <p class="cmp-subtitulo">Veja como ficou o seu financiamento</p>
+    </div>
+</section>
+
+<section class="cmp-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+                <aside class="cmp-carro">
+                    <div class="cmp-carro-img">
+                        @if (!string.IsNullOrEmpty(Model.Imagem))
+                        {
+                            <img src="@Model.Imagem" alt="@Model.NomeCarro" />
+                        }
+                    </div>
+                    <div class="cmp-carro-body">
+                        <span class="cmp-marca">@Model.Marca</span>
+                        <h2 class="cmp-nome">@Model.NomeCarro</h2>
+                        <p class="cmp-preco mb-0">R$ @Model.Preco.ToString("N2")</p>
+                        <p class="cmp-aviso">Simulação fictícia para fins acadêmicos.</p>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="cmp-wizard @classe">
+                    <span class="res-status"><i class="bi @icone"></i> @Model.Status</span>
+                    <h2 class="cmp-q">@Model.Motivo</h2>
+
+                    <dl class="cmp-sum mt-4">
+                        <div><dt>Valor do veículo</dt><dd>R$ @Model.Preco.ToString("N2")</dd></div>
+                        <div><dt>Entrada (@Model.PercentualEntrada%)</dt><dd>R$ @Model.ValorEntrada.ToString("N2")</dd></div>
+                        <div><dt>Valor financiado</dt><dd>R$ @Model.ValorFinanciado.ToString("N2")</dd></div>
+                        <div><dt>Parcelas</dt><dd>@(Model.Parcelas)x de R$ @Model.ValorParcela.ToString("N2")</dd></div>
+                        <div class="destaque"><dt>Compromete da renda</dt><dd>@pctRenda.ToString("N1")%</dd></div>
+                    </dl>
+
+                    <div class="res-acoes">
+                        @if (Model.Status == "Aprovado")
+                        {
+                            <form asp-action="ConfirmarCompra" method="post">
+                                <input type="hidden" name="id" value="@Model.IdCarro" />
+                                <button type="submit" class="cmp-btn">Confirmar compra <i class="bi bi-arrow-right"></i></button>
+                            </form>
+                        }
+                        else if (Model.Status == "Em análise")
+                        {
+                            <a class="cmp-btn cmp-btn-zap" target="_blank" rel="noopener"
+                               href="https://wa.me/@whatsapp?text=@msgZap">
+                                <i class="bi bi-whatsapp"></i> Falar com um consultor
+                            </a>
+                        }
+
+                        <a asp-action="Comprar" asp-route-id="@Model.IdCarro" class="cmp-btn cmp-btn-sec">
+                            Refazer simulação
+                        </a>
+                        <a asp-action="TodosModelos" class="cmp-btn cmp-btn-sec">Voltar ao catálogo</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
