@@ -47,14 +47,13 @@
                                 <p class="cat-preco">R$ @carro.Preco.ToString("N2")<span>ou 48x sem juros</span></p>
                             </div>
 
-                            <form asp-action="Comprar" asp-controller="Carros" method="post" class="cat-card-acao">
-                                <input type="hidden" name="id" value="@carro.Id" />
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="cat-btn-comprar">
-                                    Comprar
+                            <div class="cat-card-acao">
+                                <a asp-controller="Carros" asp-action="Detalhes" asp-route-id="@carro.Id"
+                                   class="cat-btn-comprar" style="text-decoration:none">
+                                    Ver oferta
                                     <i class="bi bi-arrow-right"></i>
-                                </button>
-                            </form>
+                                </a>
+                            </div>
                         </article>
                     </div>
                 }
