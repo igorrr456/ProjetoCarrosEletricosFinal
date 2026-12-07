@@ -27,8 +27,10 @@ namespace ProjetoCarros.Repositorio
 
             cmd.ExecuteNonQuery();
 
-            //vai pegar o id gerado pelo auto increment
-            compra.Id = (int)cmd.LastInsertedId;
+            // a procedure não preenche o LastInsertedId, então perguntamos o id
+            // ao MySQL na mesma conexão
+            using var cmdId = new MySqlCommand("SELECT LAST_INSERT_ID();", conn);
+            compra.Id = Convert.ToInt32(cmdId.ExecuteScalar());
 
             return compra;
         }
@@ -61,8 +63,8 @@ namespace ProjetoCarros.Repositorio
                         Valor = Convert.ToDecimal(reader["valor"]),
                         DataCompra = Convert.ToDateTime(reader["data_compra"]),
                         DataRetirada = Convert.ToDateTime(reader["data_retirada"])
-                    };  
-                    
+                    };
+
                 }
 
                 return null;
