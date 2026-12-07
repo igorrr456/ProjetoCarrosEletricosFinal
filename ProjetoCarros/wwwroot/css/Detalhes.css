@@ -1,0 +1,222 @@
+/* Detalhes.css — só layout; as cores principais vêm do Catalogo.css (classes cat-*) */
+
+/* ---------- breadcrumb ---------- */
+.det-breadcrumb {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    font-size: .85rem;
+    margin-bottom: .75rem;
+    opacity: .85;
+}
+
+    .det-breadcrumb a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+        .det-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+/* ---------- galeria / carrossel ---------- */
+.det-stage {
+    position: relative;
+    border: 1px solid rgba(128, 128, 128, .25);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f4f4f4;
+}
+
+/* a caixa define o tamanho (16:10); a imagem só preenche */
+.det-carousel .carousel-item {
+    aspect-ratio: 16 / 10;
+    max-height: 480px;
+}
+
+    .det-carousel .carousel-item img {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-height: none !important;
+        object-fit: cover !important;
+        display: block;
+    }
+
+/* setas */
+.det-carousel .carousel-control-prev,
+.det-carousel .carousel-control-next {
+    width: 4rem;
+    opacity: 1;
+}
+
+.det-carousel .carousel-control-prev-icon,
+.det-carousel .carousel-control-next-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: rgba(17, 17, 17, .6);
+    background-size: 45%;
+    transition: background-color .2s;
+}
+
+.det-carousel .carousel-control-prev:hover .carousel-control-prev-icon,
+.det-carousel .carousel-control-next:hover .carousel-control-next-icon {
+    background-color: #111;
+}
+
+/* miniaturas (o Bootstrap põe a classe .active na atual) */
+.det-carousel .carousel-indicators {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: .5rem;
+    margin: .75rem 0 0;
+    padding: 0;
+}
+
+    .det-carousel .carousel-indicators [data-bs-target] {
+        box-sizing: border-box;
+        flex: 0 0 auto;
+        width: 88px;
+        height: 62px;
+        margin: 0;
+        padding: 0;
+        text-indent: 0;
+        background: none;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        overflow: hidden;
+        opacity: .55;
+        transition: opacity .2s, border-color .2s;
+    }
+
+        .det-carousel .carousel-indicators [data-bs-target]:hover {
+            opacity: .9;
+        }
+
+        .det-carousel .carousel-indicators [data-bs-target].active {
+            opacity: 1;
+            border-color: #111;
+        }
+
+    .det-carousel .carousel-indicators img {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+/* quando o carro não tem foto */
+.det-img {
+    border: 1px solid rgba(128, 128, 128, .25);
+    border-radius: 12px;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- card de informações ---------- */
+.det-info {
+    border: 1px solid rgba(128, 128, 128, .25);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+/* o badge do card é posicionado em cima da imagem; aqui fica no fluxo normal */
+.det-badge {
+    position: static;
+    align-self: flex-start;
+}
+
+.det-nome {
+    display: block;
+    font-size: 1.75rem;
+    margin: 0;
+}
+
+/* ficha feita com div (sem <table>), então nenhum estilo global de tabela/hover interfere */
+.det-ficha {
+    margin: 1rem 0;
+}
+
+.det-linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid rgba(128, 128, 128, .25);
+    font-size: .95rem;
+}
+
+    .det-linha span {
+        color: #555;
+        font-weight: 600;
+    }
+
+    .det-linha strong {
+        color: #111;
+        font-weight: 500;
+        text-align: right;
+    }
+
+/* ---------- descrição e relacionados ---------- */
+.det-descricao {
+    margin-top: 2.5rem;
+}
+
+    .det-descricao h3,
+    .det-titulo-secao {
+        color: #111;
+        font-weight: 700;
+    }
+
+    .det-descricao p {
+        color: #333;
+        white-space: pre-line;
+    }
+
+.det-titulo-secao {
+    margin: 3rem 0 1.25rem;
+}
+
+.det-link-card {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+}
+/* ---------- hero mais compacto ---------- */
+.cat-hero {
+    padding: 1.25rem 0 1rem !important;
+}
+
+    .cat-hero .cat-titulo {
+        font-size: clamp(1.6rem, 3vw, 2.2rem) !important;
+        margin: 0 0 .25rem !important;
+    }
+
+    .cat-hero .cat-subtitulo {
+        margin: 0 !important;
+    }
+
+/* menos espaço entre o hero e o conteúdo */
+.cat-section {
+    padding-top: 1.5rem !important;
+}
+
+/* breadcrumb estava quase invisível */
+.det-breadcrumb,
+.det-breadcrumb a,
+.det-breadcrumb span {
+    color: #555 !important;
+    opacity: 1;
+}
+.cat-hero {
+    padding: 6rem 0 1rem !important; /* 6rem = altura do header fixo */
+}

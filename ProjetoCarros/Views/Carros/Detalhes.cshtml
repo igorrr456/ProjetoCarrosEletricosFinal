@@ -1,0 +1,155 @@
+@model ProjetoCarros.Models.Carro
+
+@{
+    ViewData["Title"] = Model.Nome;
+    var relacionados = ViewBag.Relacionados as List<ProjetoCarros.Models.Carro> ?? new List<ProjetoCarros.Models.Carro>();
+
+    // Fotos do carro: a capa (Imagem) primeiro, depois as da galeria cadastrada
+    var fotos = new List<string>();
+    if (!string.IsNullOrEmpty(Model.Imagem)) fotos.Add(Model.Imagem);
+    fotos.AddRange(Model.Imagens.Where(f => !string.IsNullOrEmpty(f) && f != Model.Imagem));
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/header-cinza.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Catalogo.css" />
+    <link rel="stylesheet" href="~/css/Detalhes.css" asp-append-version="true" />
+}
+
+<section class="cat-hero">
+    <div class="container">
+        <nav class="det-breadcrumb">
+            <a asp-controller="Carros" asp-action="Index">Home</a>
+            <span>/</span>
+            <a asp-controller="Carros" asp-action="TodosModelos">Todos os modelos</a>
+            <span>/</span>
+            <span>@Model.Nome</span>
+        </nav>
+        <h1 class="cat-titulo">@Model.Marca @Model.Nome</h1>
+        <p class="cat-subtitulo">@Model.Categoria • @Model.Ano</p>
+    </div>
+</section>
+
+<section class="cat-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- GALERIA (carrossel) -->
+            <div class="col-lg-7">
+                @if (fotos.Any())
+                {
+                    <div id="carroCarousel" class="carousel slide det-carousel" data-bs-ride="false">
+
+                        <div class="det-stage">
+                            <div class="carousel-inner">
+                                @for (int i = 0; i < fotos.Count; i++)
+                                {
+                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                                        <img src="@fotos[i]" alt="@Model.Nome - foto @(i + 1)" />
+                                    </div>
+                                }
+                            </div>
+
+                            @if (fotos.Count > 1)
+                            {
+                                <button class="carousel-control-prev" type="button" data-bs-target="#carroCarousel" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Anterior</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#carroCarousel" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Próxima</span>
+                                </button>
+                            }
+                        </div>
+
+                        @if (fotos.Count > 1)
+                        {
+                            <!-- miniaturas: o Bootstrap marca a ativa sozinho -->
+                            <div class="carousel-indicators">
+                                @for (int i = 0; i < fotos.Count; i++)
+                                {
+                                    <button type="button" data-bs-target="#carroCarousel" data-bs-slide-to="@i"
+                                            class="@(i == 0 ? "active" : "")" aria-label="Foto @(i + 1)">
+                                        <img src="@fotos[i]" alt="" />
+                                    </button>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="det-img">
+                        <div class="cat-card-placeholder">Sem imagem</div>
+                    </div>
+                }
+            </div>
+
+            <!-- INFORMAÇÕES -->
+            <div class="col-lg-5">
+                <div class="det-info">
+                    <span class="cat-badge det-badge">@Model.Categoria</span>
+                    <span class="cat-marca">@Model.Marca</span>
+                    <h2 class="cat-nome det-nome">@Model.Nome</h2>
+
+                    <p class="cat-preco">R$ @Model.Preco.ToString("N2")<span>ou 48x sem juros</span></p>
+
+                    <div class="det-ficha">
+                        <div class="det-linha"><span>Marca</span><strong>@Model.Marca</strong></div>
+                        <div class="det-linha"><span>Categoria</span><strong>@Model.Categoria</strong></div>
+                        <div class="det-linha"><span>Ano</span><strong>@Model.Ano</strong></div>
+                        <div class="det-linha"><span>Retirada</span><strong>3 dias úteis após a compra</strong></div>
+                    </div>
+
+                    <form asp-action="Comprar" asp-controller="Carros" method="post" class="cat-card-acao">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="cat-btn-comprar">
+                            Comprar
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Descricao))
+        {
+            <div class="det-descricao">
+                <h3>Sobre o veículo</h3>
+                <p>@Model.Descricao</p>
+            </div>
+        }
+
+        @if (relacionados.Any())
+        {
+            <h3 class="det-titulo-secao">Mais da @Model.Marca</h3>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach (var carro in relacionados)
+                {
+                    <div class="col">
+                        <article class="cat-card">
+                            <a asp-action="Detalhes" asp-route-id="@carro.Id" class="det-link-card">
+                                <div class="cat-card-img">
+                                    @if (!string.IsNullOrEmpty(carro.Imagem))
+                                    {
+                                        <img src="@carro.Imagem" alt="@carro.Nome" />
+                                    }
+                                    else
+                                    {
+                                        <div class="cat-card-placeholder">Sem imagem</div>
+                                    }
+                                    <span class="cat-badge">@carro.Categoria</span>
+                                </div>
+                                <div class="cat-card-body">
+                                    <span class="cat-marca">@carro.Marca</span>
+                                    <span class="cat-nome">@carro.Nome</span>
+                                    <p class="cat-preco">R$ @carro.Preco.ToString("N2")</p>
+                                </div>
+                            </a>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
