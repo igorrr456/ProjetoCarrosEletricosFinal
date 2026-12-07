@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ProjetoCarros.Interfaces;
 using ProjetoCarros.Models;
+using ProjetoCarros.Services;
 
 namespace ProjetoCarros.Controllers
 {
@@ -33,7 +34,7 @@ namespace ProjetoCarros.Controllers
             return View(eletricos);
         }
 
-        // NOVO: página de detalhes de um carro (pública)
+        // Página de detalhes de um carro (pública)
         // Acesso: /Carros/Detalhes/3
         public IActionResult Detalhes(int id)
         {
@@ -143,10 +144,53 @@ namespace ProjetoCarros.Controllers
             return View();
         }
 
+        // ===================== COMPRA =====================
+
+        // Passo 1: formulário em etapas (GET).
+        // Se não estiver logado, o [Authorize] manda pro login e volta pra cá (ReturnUrl).
+        // Acesso: /Carros/Comprar/3
+        [Authorize]
+        [HttpGet]
+        public IActionResult Comprar(int id)
+        {
+            var carro = _carroRepositorio.BuscarPorId(id);
+            if (carro == null) return NotFound();
+
+            var model = new AnaliseCreditoViewModel { IdCarro = carro.Id };
+            PreencherCarro(model, carro);
+            return View(model);
+        }
+
+        // Passo 2: recebe os dados, faz a análise de crédito (simulada) e mostra o resultado.
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Comprar(int id)
+        public IActionResult Comprar(AnaliseCreditoViewModel model)
+        {
+            // preço SEMPRE do banco, nunca do formulário
+            var carro = _carroRepositorio.BuscarPorId(model.IdCarro);
+            if (carro == null) return NotFound();
+            PreencherCarro(model, carro);
+
+            if (!ModelState.IsValid) return View(model);
+
+            model.ValorEntrada = Math.Round(carro.Preco * model.PercentualEntrada / 100m, 2);
+            model.ValorFinanciado = carro.Preco - model.ValorEntrada;
+            model.ValorParcela = AnaliseCredito.CalcularParcela(model.ValorFinanciado, model.Parcelas);
+
+            var (status, motivo) = AnaliseCredito.Avaliar(model.ValorParcela, model.Renda, model.PercentualEntrada);
+            model.Status = status;
+            model.Motivo = motivo;
+
+            return View("ResultadoCredito", model);
+        }
+
+        // Passo 3: confirma a compra (só aparece o botão quando a análise é "Aprovado").
+        // Antigo "Comprar" POST, renomeado.
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ConfirmarCompra(int id)
         {
             var usuarioIdClaim = User.FindFirst("UsuarioId");
             if (usuarioIdClaim == null) return RedirectToAction("Logar", "Usuario");
@@ -194,6 +238,15 @@ namespace ProjetoCarros.Controllers
                 return RedirectToAction("AcessoNegado");
 
             return View(compra);
+        }
+
+        // Copia os dados do carro (vindos do banco) pro ViewModel de exibição
+        private static void PreencherCarro(AnaliseCreditoViewModel m, Carro c)
+        {
+            m.NomeCarro = c.Nome;
+            m.Marca = c.Marca;
+            m.Imagem = c.Imagem;
+            m.Preco = c.Preco;
         }
     }
 }

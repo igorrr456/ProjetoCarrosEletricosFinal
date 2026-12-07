@@ -101,13 +101,14 @@
                         <div class="det-linha"><span>Retirada</span><strong>3 dias úteis após a compra</strong></div>
                     </div>
 
-                    <form asp-action="Comprar" asp-controller="Carros" method="post" class="cat-card-acao">
-                        <input type="hidden" name="id" value="@Model.Id" />
-                        <button type="submit" class="cat-btn-comprar">
+                    @* Link (GET) em vez de form (POST): se não estiver logado, o login volta pra cá *@
+                    <div class="cat-card-acao">
+                        <a asp-controller="Carros" asp-action="Comprar" asp-route-id="@Model.Id"
+                           class="cat-btn-comprar" style="text-decoration:none">
                             Comprar
                             <i class="bi bi-arrow-right"></i>
-                        </button>
-                    </form>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
