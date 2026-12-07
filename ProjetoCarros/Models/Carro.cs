@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace ProjetoCarros.Models
 {
@@ -33,5 +34,9 @@ namespace ProjetoCarros.Models
         public decimal Preco { get; set; }
 
         public DateTime DataCadastro { get; set; }
+
+        // Fotos extras do carrossel (preenchidas pelo repositório)
+        [ValidateNever]
+        public List<string> Imagens { get; set; } = new();
     }
 }
