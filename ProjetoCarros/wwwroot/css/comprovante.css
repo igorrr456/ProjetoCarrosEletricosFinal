@@ -1,0 +1,134 @@
+/* Complementa o comprar.css (hero, imagem, resumo e botão principal) */
+.cpv-hero {
+    text-align: center;
+}
+
+.cpv-selo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.cpv-container {
+    max-width: 640px;
+}
+
+.cpv-card {
+    background-color: #f6f7f9;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.cpv-body {
+    padding: 28px 32px;
+}
+
+.cpv-retirada {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+    .cpv-retirada i {
+        font-size: 1.6rem;
+        color: #3a7ef8;
+    }
+
+    .cpv-retirada span {
+        display: block;
+        font-size: 0.82rem;
+        color: #6b7280;
+    }
+
+    .cpv-retirada strong {
+        color: #111;
+    }
+
+.cpv-subtitulo {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #111;
+}
+
+.cpv-passos {
+    color: #4b5563;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.cpv-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cpv-btn-sec {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 28px;
+    border: 1.5px solid #111;
+    border-radius: 8px;
+    color: #111;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+    .cpv-btn-sec:hover {
+        background-color: #111;
+        color: #fff;
+    }
+
+.cpv-link {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+    .cpv-body {
+        padding: 24px 20px;
+    }
+}
+
+/* ===================== PDF / IMPRESSÃO ===================== */
+@media print {
+    header, footer, nav, .cpv-hero, .cpv-acoes {
+        display: none !important;
+    }
+
+    .cmp-section {
+        padding: 0;
+    }
+
+    .cpv-card {
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .cpv-card .cmp-carro-img {
+        aspect-ratio: auto;
+        height: 220px;
+    }
+}
+.cpv-hero {
+    padding-top: 120px;
+}
