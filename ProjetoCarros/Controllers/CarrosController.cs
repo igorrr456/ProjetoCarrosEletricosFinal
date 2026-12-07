@@ -2,8 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using ProjetoCarros.Interfaces;
 using ProjetoCarros.Models;
-using System.Configuration;
-using System.Security.Cryptography.X509Certificates;
 
 namespace ProjetoCarros.Controllers
 {
@@ -35,6 +33,22 @@ namespace ProjetoCarros.Controllers
             return View(eletricos);
         }
 
+        // NOVO: página de detalhes de um carro (pública)
+        // Acesso: /Carros/Detalhes/3
+        public IActionResult Detalhes(int id)
+        {
+            var carro = _carroRepositorio.BuscarPorId(id);
+            if (carro == null) return NotFound();
+
+            // outros carros da mesma marca (máx. 3)
+            ViewBag.Relacionados = _carroRepositorio.ListarTodos()
+                .Where(c => c.IdMarca == carro.IdMarca && c.Id != carro.Id)
+                .Take(3)
+                .ToList();
+
+            return View(carro);
+        }
+
         //Area que apenas os adms vão poder gerenciar
         [Authorize]
         public IActionResult Gerenciar()
@@ -44,7 +58,7 @@ namespace ProjetoCarros.Controllers
                 return RedirectToAction("AcessoNegado");
 
             var carros = _carroRepositorio.ListarTodos();
-                return View(carros);
+            return View(carros);
         }
 
         [Authorize]
@@ -53,7 +67,7 @@ namespace ProjetoCarros.Controllers
 
         [Authorize]
         [HttpPost]
-        public IActionResult Criar( Carro model, IFormFile? imagem)
+        public IActionResult Criar(Carro model, IFormFile? imagem)
         {
             if (User.FindFirst("Nivel")?.Value != "Admin")
                 return RedirectToAction("AcessoNegado");
@@ -63,7 +77,7 @@ namespace ProjetoCarros.Controllers
 
             _carroRepositorio.Criar(model, imagem);
 
-            TempData["Sucesso"] = "Carro cadstrado com sucesso!";
+            TempData["Sucesso"] = "Carro cadastrado com sucesso!";
             return RedirectToAction("Gerenciar");
         }
 
@@ -92,7 +106,7 @@ namespace ProjetoCarros.Controllers
 
             ModelState.Remove("Imagem");
 
-            if (!ModelState.IsValid) 
+            if (!ModelState.IsValid)
                 return View(model);
 
             _carroRepositorio.Editar(model, imagem);
@@ -162,13 +176,11 @@ namespace ProjetoCarros.Controllers
                 Imagem = carro.Imagem,
                 Valor = carro.Preco,
                 DataRetirada = dataRetirada
-
             };
 
             var compraCriada = _compraRepositorio.Criar(compra);
             return RedirectToAction("Comprovante", new { id = compraCriada.Id });
         }
-
 
         [Authorize]
         public IActionResult Comprovante(int id)
