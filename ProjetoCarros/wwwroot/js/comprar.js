@@ -56,7 +56,7 @@
         {
             id: "dados",
             titulo: "Vamos começar pelos seus dados",
-            dica: "Use dados de teste na apresentação, não coloque CPF real.",
+            dica: "Seus dados são usados apenas para a simulação de crédito e não ficam salvos.",
             tipo: "campos"
         },
         {
