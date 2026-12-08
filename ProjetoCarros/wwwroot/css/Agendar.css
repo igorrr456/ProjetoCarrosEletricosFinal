@@ -1,94 +1,104 @@
-﻿/* ===== Container geral ===== */
+/* ===================== HERO (igual ao catálogo) ===================== */
+.ag-hero {
+    background-color: #f2f3f5;
+    padding: 80px 0 60px;
+}
+
+.ag-titulo {
+    font-family: "Arial Black", sans-serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    color: #111;
+    margin-bottom: 16px;
+}
+
+.ag-subtitulo {
+    font-size: 1.15rem;
+    color: #4b5563;
+    margin: 0;
+}
+
+/* ===================== SEÇÃO ===================== */
+.ag-section {
+    background-color: #fff;
+    padding: 60px 0 80px;
+}
+
 .ag-container {
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 40px 16px 80px;
 }
 
-.ag-header {
-    text-align: center;
-    margin-bottom: 28px;
-}
-
-    .ag-header h1 {
-        font-weight: 800;
-        font-size: 2rem;
-        margin-bottom: 6px;
-    }
-
-    .ag-header p {
-        color: #6b7280;
-        margin: 0;
-    }
-
-/* ===== Indicador de passos ===== */
+/* ===================== INDICADOR DE PASSOS ===================== */
 .ag-steps {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
 .ag-step-circle {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: #e5e7eb;
+    background: #f6f7f9;
     color: #6b7280;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    transition: background .2s, color .2s;
+    transition: background-color .2s ease, color .2s ease;
 }
 
-    .ag-step-circle.active {
-        background: #111111;
-        color: #ffffff;
-    }
-
+    .ag-step-circle.active,
     .ag-step-circle.done {
-        background: #111111;
-        color: #ffffff;
+        background: #111;
+        color: #fff;
     }
 
 .ag-step-line {
     width: 60px;
     height: 2px;
     background: #e5e7eb;
+    transition: background-color .2s ease;
 }
 
     .ag-step-line.done {
-        background: #111111;
+        background: #111;
     }
 
-/* ===== Card branco (passos 1 e 2) ===== */
+/* ===================== CARD ===================== */
 .ag-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 28px;
+    background-color: #f6f7f9;
+    border-radius: 16px;
+    padding: 32px;
 }
 
-.ag-panel h2 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin-bottom: 2px;
-}
-
-.ag-subtitle {
+.ag-etapa {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
     color: #6b7280;
-    font-size: .9rem;
-    margin-bottom: 20px;
+    margin-bottom: 4px;
 }
 
-/* ===== Seletor de datas ===== */
+.ag-panel-titulo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 24px;
+}
+
+/* ===================== DATAS ===================== */
 .ag-dates-row {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 }
 
 .ag-dates-scroll {
@@ -97,6 +107,7 @@
     gap: 10px;
     overflow-x: auto;
     scrollbar-width: none;
+    padding: 4px 2px;
 }
 
     .ag-dates-scroll::-webkit-scrollbar {
@@ -106,23 +117,23 @@
 .ag-date-card {
     flex: 0 0 auto;
     min-width: 92px;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 12px;
     padding: 12px 10px;
     text-align: center;
     cursor: pointer;
-    background: #fff;
-    transition: border-color .15s, background .15s;
+    color: #111;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
     .ag-date-card:hover {
-        border-color: #9ca3af;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, .06);
     }
 
     .ag-date-card.selected {
-        border-color: #111111;
-        border-width: 2px;
-        background: #f9fafb;
+        border-color: #111;
     }
 
     .ag-date-card .ag-date-dia {
@@ -137,22 +148,34 @@
     }
 
 .ag-arrow {
-    border: 1px solid #e5e7eb;
-    background: #fff;
-    border-radius: 8px;
-    width: 34px;
-    height: 34px;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: 0 0 3px;
     cursor: pointer;
+    transition: background-color .2s ease;
 }
 
     .ag-arrow:hover {
-        background: #f3f4f6;
+        background: #3a7ef8;
     }
 
-/* ===== Grid de horários ===== */
+/* ===================== HORÁRIOS ===================== */
 .ag-horario-title {
-    font-size: .95rem;
-    font-weight: 700;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #6b7280;
     margin-bottom: 12px;
 }
 
@@ -160,173 +183,197 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    margin-bottom: 10px;
-}
-
-@media (max-width: 480px) {
-    .ag-horarios-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
 }
 
 .ag-horario-btn {
-    border: 1px solid #e5e7eb;
     background: #fff;
+    border: 2px solid transparent;
     border-radius: 8px;
     padding: 10px 6px;
     font-weight: 600;
     font-size: .9rem;
+    color: #111;
     cursor: pointer;
-    transition: border-color .15s, background .15s, color .15s;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease;
 }
 
     .ag-horario-btn:hover {
-        border-color: #9ca3af;
+        border-color: #d1d5db;
     }
 
     .ag-horario-btn.selected {
-        background: #111111;
-        border-color: #111111;
+        background: #111;
+        border-color: #111;
         color: #fff;
     }
 
-/* ===== Ações (botões) ===== */
+/* ===================== BOTÕES ===================== */
 .ag-actions {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 24px;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.ag-btn-primary,
+.ag-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease, opacity .2s ease;
 }
 
 .ag-btn-primary {
-    background: #111111;
+    background-color: #111;
     color: #fff;
     border: none;
-    border-radius: 8px;
-    padding: 11px 22px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity .15s;
 }
 
-    .ag-btn-primary:disabled {
-        opacity: .4;
-        cursor: not-allowed;
+    .ag-btn-primary i {
+        transition: transform .2s ease;
     }
 
     .ag-btn-primary:hover:not(:disabled) {
-        opacity: .85;
+        background-color: #3a7ef8;
+        transform: translateY(-2px);
+    }
+
+        .ag-btn-primary:hover:not(:disabled) i {
+            transform: translateX(4px);
+        }
+
+    .ag-btn-primary:disabled {
+        opacity: .35;
+        cursor: not-allowed;
     }
 
 .ag-btn-secondary {
     background: #fff;
-    color: #111111;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 11px 22px;
-    font-weight: 600;
-    cursor: pointer;
+    color: #111;
+    border: none;
 }
 
     .ag-btn-secondary:hover {
-        background: #f3f4f6;
+        background: #e5e7eb;
     }
 
-/* ===== Resumo (passo 2) ===== */
+/* ===================== RESUMO / LOGIN ===================== */
 .ag-resumo {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
     border-radius: 8px;
-    padding: 10px 14px;
-    font-size: .88rem;
-    color: #374151;
-    margin-bottom: 20px;
+    padding: 12px 16px;
+    font-size: .92rem;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 24px;
 }
 
-/* ===== Formulário de login ===== */
 .ag-field {
     margin-bottom: 16px;
 }
 
     .ag-field label {
         display: block;
-        font-size: .85rem;
+        font-size: .8rem;
         font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        color: #6b7280;
         margin-bottom: 6px;
     }
 
     .ag-field input {
         width: 100%;
-        border: 1px solid #e5e7eb;
+        background: #fff;
+        border: 2px solid transparent;
         border-radius: 8px;
-        padding: 11px 12px;
-        font-size: .92rem;
-        background: #f9fafb;
+        padding: 12px 14px;
+        font-size: .95rem;
+        color: #111;
+        transition: border-color .2s ease;
     }
 
         .ag-field input:focus {
             outline: none;
-            border-color: #111111;
-            background: #fff;
+            border-color: #111;
         }
 
-/* ===== Card de confirmação (escuro, igual ao print) ===== */
-.ag-confirm-card {
-    background: #1c1c1c;
-    color: #fff;
-    border-radius: 14px;
-    margin: -28px;
-    padding: 36px 28px 28px;
+.ag-erro {
+    color: #e02424;
+    background: #fdecec;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: .9rem;
+}
+
+/* ===================== CONFIRMAÇÃO ===================== */
+.ag-confirm {
     text-align: center;
 }
 
 .ag-confirm-icon {
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    border: 2px solid #fff;
+    background: #111;
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 16px;
-    font-size: 1.4rem;
+    font-size: 1.8rem;
 }
 
 .ag-confirm-title {
-    font-weight: 700;
-    font-size: 1.2rem;
+    font-family: "Arial Black", sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #111;
     margin-bottom: 4px;
 }
 
 .ag-confirm-protocol {
-    color: #9ca3af;
-    font-size: .85rem;
+    color: #6b7280;
+    font-size: .9rem;
     margin-bottom: 24px;
 }
 
-.ag-confirm-divider {
-    border-top: 1px solid #333;
-    margin-bottom: 20px;
+.ag-confirm-lista {
+    background: #fff;
+    border-radius: 12px;
+    padding: 4px 20px;
+    text-align: left;
 }
 
 .ag-confirm-row {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 14px;
-    text-align: left;
     padding: 14px 0;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid #f0f1f3;
 }
 
-    .ag-confirm-row:last-of-type {
+    .ag-confirm-row:last-child {
         border-bottom: none;
     }
 
 .ag-confirm-icon-sm {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: #2a2a2a;
+    background: #f6f7f9;
+    color: #111;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -334,39 +381,54 @@
 }
 
 .ag-confirm-label {
-    color: #9ca3af;
-    font-size: .8rem;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #6b7280;
 }
 
 .ag-confirm-value {
-    font-weight: 600;
+    font-weight: 700;
     font-size: .95rem;
+    color: #111;
 }
 
 .ag-btn-novo {
+    width: 100%;
     margin-top: 24px;
-    background: transparent;
-    border: 1px solid #444;
-    color: #fff;
-    border-radius: 8px;
-    padding: 11px 22px;
-    font-weight: 600;
-    cursor: pointer;
 }
-
-    .ag-btn-novo:hover {
-        background: #2a2a2a;
-    }
 
 .d-none {
     display: none !important;
 }
-.ag-erro {
-    color: #e02424;
-    background: #fdecec;
-    border: 1px solid #f5b5b5;
-    border-radius: 6px;
-    padding: 8px 12px;
-    margin-top: 8px;
-    font-size: 0.9rem;
+
+/* ===================== RESPONSIVO ===================== */
+@media (max-width: 991.98px) {
+    .ag-titulo {
+        font-size: 2rem;
+    }
+
+    .ag-hero {
+        padding: 50px 0 40px;
+    }
+
+    .ag-section {
+        padding: 40px 0 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ag-card {
+        padding: 24px 18px;
+    }
+
+    .ag-horarios-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ag-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
 }
