@@ -8,6 +8,16 @@
         "13:30", "14:00", "14:30", "15:00", "15:30"
     ];
 
+    var STORAGE_KEY = "agendamentoPendente";
+
+    // Dados que a view manda (logado, nome, url do login)
+    var root = document.getElementById("agendar");
+    var usuario = {
+        logado: root.dataset.logado === "true",
+        nome: root.dataset.nome || "",
+        loginUrl: root.dataset.loginUrl
+    };
+
     var estado = {
         dataSelecionada: null,   // objeto Date
         horarioSelecionado: null // string "08:00"
@@ -23,8 +33,26 @@
         return pad(date.getDate()) + "/" + pad(date.getMonth() + 1) + "/" + date.getFullYear();
     }
 
+    function dataPorExtenso(date) {
+        return diasSemana[date.getDay()] + ", " + formatarData(date);
+    }
+
+    // sessionStorage pode falhar (aba anônima etc.), então tudo com try/catch
+    function salvarPendente(dados) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(dados)); } catch (e) { }
+    }
+
+    function lerPendente() {
+        try { return JSON.parse(sessionStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+    }
+
+    function limparPendente() {
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { }
+    }
+
     function gerarDatas() {
         datesScroll.innerHTML = "";
+        datesScroll.scrollLeft = 0;
         var hoje = new Date();
 
         for (var i = 0; i < 14; i++) {
@@ -34,6 +62,7 @@
             var card = document.createElement("div");
             card.className = "ag-date-card";
             card.dataset.iso = d.toISOString();
+            card.dataset.data = formatarData(d);
 
             card.innerHTML =
                 '<div class="ag-date-dia">' + diasSemana[d.getDay()] + '</div>' +
@@ -59,6 +88,7 @@
             btn.type = "button";
             btn.className = "ag-horario-btn";
             btn.textContent = h;
+            btn.dataset.horario = h;
 
             btn.addEventListener("click", function () {
                 document.querySelectorAll(".ag-horario-btn").forEach(function (b) { b.classList.remove("selected"); });
@@ -82,10 +112,8 @@
             if (i < passo) circle.classList.add("done");
             if (i === passo) circle.classList.add("active");
         }
-        var line1 = document.getElementById("line-1");
-        var line2 = document.getElementById("line-2");
-        line1.classList.toggle("done", passo > 1);
-        line2.classList.toggle("done", passo > 2);
+        document.getElementById("line-1").classList.toggle("done", passo > 1);
+        document.getElementById("line-2").classList.toggle("done", passo > 2);
     }
 
     function irParaPasso(passo) {
@@ -99,70 +127,65 @@
         return Math.floor(100000 + Math.random() * 900000);
     }
 
-    // ---- eventos de navegação ----
-    document.getElementById("btnStep1Next").addEventListener("click", function () {
-        document.getElementById("resumoData").textContent =
-            diasSemana[estado.dataSelecionada.getDay()] + ", " + formatarData(estado.dataSelecionada);
+    function mostrarRevisao() {
+        document.getElementById("resumoData").textContent = dataPorExtenso(estado.dataSelecionada);
         document.getElementById("resumoHorario").textContent = estado.horarioSelecionado;
+        document.getElementById("resumoCliente").textContent = usuario.nome;
         irParaPasso(2);
+    }
+
+    // Se voltou do login com uma escolha salva, reaplica e pula pro passo 2
+    function restaurarPendente() {
+        var pendente = lerPendente();
+        if (!pendente || !usuario.logado) return;
+        limparPendente();
+
+        var card = datesScroll.querySelector('.ag-date-card[data-data="' + pendente.data + '"]');
+        var btn = horariosGrid.querySelector('.ag-horario-btn[data-horario="' + pendente.horario + '"]');
+        if (!card || !btn) return; // data já passou ou horário não existe mais
+
+        card.click();
+        btn.click();
+        card.scrollIntoView({ block: "nearest", inline: "center" });
+        mostrarRevisao();
+    }
+
+    // ---- setas do carrossel de datas ----
+    function rolarDatas(direcao) {
+        datesScroll.scrollBy({ left: direcao * datesScroll.clientWidth * 0.8, behavior: "smooth" });
+    }
+
+    document.getElementById("datesPrev").addEventListener("click", function () { rolarDatas(-1); });
+    document.getElementById("datesNext").addEventListener("click", function () { rolarDatas(1); });
+
+    // ---- navegação ----
+    btnStep1Next.addEventListener("click", function () {
+        if (!usuario.logado) {
+            salvarPendente({
+                data: formatarData(estado.dataSelecionada),
+                horario: estado.horarioSelecionado
+            });
+            window.location.href = usuario.loginUrl;
+            return;
+        }
+        mostrarRevisao();
     });
 
     document.getElementById("btnStep2Back").addEventListener("click", function () {
         irParaPasso(1);
     });
 
-    document.getElementById("loginForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        var email = document.getElementById("loginEmail").value.trim();
-        var senha = document.getElementById("loginSenha").value.trim();
-        var erroEl = document.getElementById("loginErro");
-        var btnSubmit = this.querySelector('button[type="submit"]');
-
-        if (!email || !senha) return;
-
-        erroEl.classList.add("d-none");
-        erroEl.textContent = "";
-        btnSubmit.disabled = true;
-        var textoOriginal = btnSubmit.textContent;
-        btnSubmit.textContent = "Entrando...";
-
-        fetch("/Usuario/LogarAjax", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: email, senha: senha })
-        })
-            .then(function (res) { return res.json(); })
-            .then(function (data) {
-                btnSubmit.disabled = false;
-                btnSubmit.textContent = textoOriginal;
-
-                if (!data.sucesso) {
-                    erroEl.textContent = data.mensagem;
-                    erroEl.classList.remove("d-none");
-                    return;
-                }
-
-                document.getElementById("confProtocolo").textContent = gerarProtocolo();
-                document.getElementById("confData").textContent =
-                    diasSemana[estado.dataSelecionada.getDay()] + ", " + formatarData(estado.dataSelecionada);
-                document.getElementById("confHorario").textContent = estado.horarioSelecionado;
-                document.getElementById("confCliente").textContent = data.nome;
-
-                irParaPasso(3);
-            })
-            .catch(function () {
-                btnSubmit.disabled = false;
-                btnSubmit.textContent = textoOriginal;
-                erroEl.textContent = "Erro ao conectar com o servidor. Tente novamente.";
-                erroEl.classList.remove("d-none");
-            });
+    document.getElementById("btnConfirmar").addEventListener("click", function () {
+        document.getElementById("confProtocolo").textContent = gerarProtocolo();
+        document.getElementById("confData").textContent = dataPorExtenso(estado.dataSelecionada);
+        document.getElementById("confHorario").textContent = estado.horarioSelecionado;
+        document.getElementById("confCliente").textContent = usuario.nome;
+        irParaPasso(3);
     });
 
     document.getElementById("btnNovoAgendamento").addEventListener("click", function () {
         estado.dataSelecionada = null;
         estado.horarioSelecionado = null;
-        document.getElementById("loginForm").reset();
         gerarDatas();
         gerarHorarios();
         checarHabilitarProximo();
@@ -172,4 +195,5 @@
     // ---- inicialização ----
     gerarDatas();
     gerarHorarios();
+    restaurarPendente();
 })();
